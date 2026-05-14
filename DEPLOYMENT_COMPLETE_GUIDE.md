@@ -4,6 +4,23 @@
 - **Local** = Your computer (where you make changes)
 - **Live** = cPanel server (what visitors see)
 - **Git** = Tracks all changes (like a history/backup)
+- **GitHub** = Cloud storage for your Git repository (backup + easy sharing)
+
+---
+
+## What is GitHub and Why Use It?
+
+**GitHub** is like Google Drive for code:
+- **Backup** - Your code is safe in the cloud
+- **History** - See every change ever made
+- **Easy Deployment** - cPanel can pull directly from GitHub
+- **Free** - No cost for public repositories
+- **Peace of Mind** - If your computer breaks, your code is still safe
+
+Think of it like this:
+```
+Your Computer (Local Git) → GitHub (Backup) → cPanel Server (Live Website)
+```
 
 ---
 
@@ -22,18 +39,114 @@ If you see a version number, you're good! If not, download from https://git-scm.
 3. Create a new repository called "komba-website"
 4. Keep it **Public** (free)
 
-### Step 3: Connect Your Local Git to GitHub
-In PowerShell, navigate to your website folder:
-```
-cd C:\Users\XPS\Desktop\komba\website
-```
+### Step 3: Connect Your Local Git to GitHub (DETAILED)
 
-Link your local Git to GitHub (replace YOUR_USERNAME):
+#### What This Does:
+- Connects your local Git repository to your GitHub account
+- Allows you to backup your code to GitHub
+- Makes deployment to cPanel automatic
+
+#### Step-by-Step Process:
+
+**3A: Open PowerShell**
+- Right-click on your Desktop
+- Select "Open PowerShell here" OR
+- Open PowerShell normally and navigate:
+  ```
+  cd C:\Users\XPS\Desktop\komba\website
+  ```
+
+**3B: First Command - Add Remote**
 ```
 git remote add origin https://github.com/YOUR_USERNAME/komba-website.git
+```
+
+What this does:
+- `git remote add` = Tell Git about a remote server
+- `origin` = Name of the remote (always use "origin")
+- The URL = Your GitHub repository link
+
+**Example:**
+```
+git remote add origin https://github.com/john123/komba-website.git
+```
+
+**3C: Second Command - Rename Branch**
+```
+git branch -M main
+```
+
+What this does:
+- Renames your default branch to "main" (GitHub's standard)
+- "M" means rename
+- You might see "master" before, this changes it to "main"
+
+**3D: Third Command - Push to GitHub**
+```
+git push -u origin main
+```
+
+What this does:
+- `push` = Upload your code to GitHub
+- `-u` = Set "upstream" (remember this remote as default)
+- `origin main` = Push to "origin" remote, "main" branch
+
+**What You'll See:**
+If successful, you'll see:
+```
+Enumerating objects: 35, done.
+Counting objects: 100% (35/35), done.
+Writing objects: 100% (35/35), 6.57 KiB | 6.57 KiB/s, done.
+Total 35 (delta 0), reused 0 (delta 0)
+To https://github.com/YOUR_USERNAME/komba-website.git
+ * [new branch]      main -> main
+Branch 'main' is set to track remote branch 'main' from 'origin'.
+```
+
+#### Complete Example (Replace john123 with YOUR username):
+```
+cd C:\Users\XPS\Desktop\komba\website
+git remote add origin https://github.com/john123/komba-website.git
 git branch -M main
 git push -u origin main
 ```
+
+#### Verify It Worked:
+After pushing, check that your code is on GitHub:
+1. Go to https://github.com/YOUR_USERNAME/komba-website
+2. You should see all your files (contact.html, index.html, etc.)
+3. Success! ✓
+
+#### If You Get an Error:
+
+**Error: "fatal: 'origin' already exists"**
+- You already connected once. Run this instead:
+  ```
+  git remote set-url origin https://github.com/YOUR_USERNAME/komba-website.git
+  ```
+
+**Error: "Authentication failed"**
+- GitHub needs you to set up authentication
+- Two options:
+
+  **Option 1: Personal Access Token (Recommended)**
+  1. Go to https://github.com/settings/tokens
+  2. Click "Generate new token"
+  3. Give it a name (e.g., "komba-website")
+  4. Check boxes: `repo`, `workflow`
+  5. Click "Generate token"
+  6. Copy the token
+  7. When Git asks for password, paste the token (not your password!)
+
+  **Option 2: SSH Keys (More advanced)**
+  - Generate SSH key: `ssh-keygen -t rsa`
+  - Add to GitHub: https://github.com/settings/keys
+  - Use SSH URL: `git@github.com:YOUR_USERNAME/komba-website.git`
+
+**Error: "Repository already exists"**
+- If the repo name already exists on GitHub, either:
+  - Delete it on GitHub and recreate it
+  - Use a different repo name (e.g., "komba-website-2")
 
 You now have:
 ✓ Local copy on your computer (tracked with Git)
