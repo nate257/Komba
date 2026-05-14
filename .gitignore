@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files (if you add backend later)
+.env
+.env.local
+
+# Node modules (if you add npm packages)
+node_modules/
+package-lock.json
+
+# Backup files
+*.bak
+*.backup
