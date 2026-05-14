@@ -87,4 +87,4 @@ git log --oneline
 4. You're ready for production!
 
 ---
-Contact form sends to: apgrouptld@gmail.com ✓
+Contact form sends to: apgrouptltd@gmail.com ✓
